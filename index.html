@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050916">
+<title>MUBARAK JR | Premium Experience</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cyan:#00d9ff;--blue:#438cff;--purple:#7545db}
+body{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;color:#fff;font-family:Arial,sans-serif;
+  background:
+    radial-gradient(circle at 12% 15%,rgba(0,190,255,.18),transparent 28%),
+    radial-gradient(circle at 88% 82%,rgba(133,55,255,.2),transparent 32%),
+    #050916;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(#00d9ff 1px,transparent 1.5px);
+  background-size:73px 73px;
+}
+.card{
+  position:relative;width:100%;max-width:650px;padding:42px 25px 35px;
+  text-align:center;border:1px solid rgba(105,174,255,.25);
+  border-radius:34px;background:linear-gradient(145deg,rgba(17,34,54,.96),rgba(13,12,34,.96));
+  box-shadow:0 20px 70px rgba(0,0,0,.4),0 0 35px rgba(0,190,255,.09);
+}
+.logo-placeholder{
+  width:150px;height:150px;margin:0 auto 25px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:15px;
+  border:5px solid transparent;
+  background:linear-gradient(#111b30,#111b30) padding-box,
+             linear-gradient(135deg,#00d9ff,#7850ff) border-box;
+  box-shadow:0 0 28px rgba(0,190,255,.35);
+  color:#b9d8ef;font-size:17px;font-weight:bold;line-height:1.6;
+}
+h1{
+  font-size:clamp(27px,7vw,36px);letter-spacing:4px;
+  background:linear-gradient(90deg,#70f4ff,#5596ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.subtitle{margin-top:13px;color:#aab8d0;letter-spacing:5px;font-size:12px}
+.line{width:105px;height:4px;background:var(--cyan);margin:30px auto;box-shadow:0 0 16px var(--cyan)}
+.welcome{color:#bac6d9;line-height:1.9;font-size:15px}
+.clock{margin-top:32px;color:var(--cyan);font-size:clamp(27px,7vw,34px);font-weight:300;text-shadow:0 0 15px rgba(0,217,255,.3)}
+.date{margin-top:10px;color:#9ba9c1;font-size:14px}
+.btn{
+  display:block;text-decoration:none;color:#fff;padding:17px 12px;border-radius:16px;
+  border:1px solid rgba(120,160,220,.25);background:rgba(25,32,55,.9);
+  font-size:13px;font-weight:bold;letter-spacing:1px;transition:.2s;
+}
+.btn:active{transform:scale(.98)}
+.main-btn{
+  margin-top:38px;padding:20px 12px;border:0;
+  background:linear-gradient(105deg,#00b9d6,#287bd3,#6740b5);
+  box-shadow:0 8px 25px rgba(0,166,255,.2);
+  font-size:15px;
+}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.links .btn{font-size:11px;padding:17px 5px;letter-spacing:.5px}
+footer{margin-top:58px;color:#78869f;font-size:12px;letter-spacing:.4px}
+footer span{color:var(--cyan)}
+@media(max-width:390px){
+  .card{padding:35px 16px 28px}
+  .links{grid-template-columns:1fr}
+  .links .btn{font-size:13px}
+  .subtitle{letter-spacing:3px}
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <!-- পরে এই জায়গায় নিজের লোগো/প্রোফাইল ছবির লিংক বসাবেন -->
+  <div class="logo-placeholder"><br> </div>
+
+  <h1>MUBARAK JR</h1>
+  <p class="subtitle">PREMIUM EXPERIENCE</p>
+  <div class="line"></div>
+
+  <p class="welcome">
+    Welcome to my digital world.<br>
+    Creativity • Innovation • Excellence
+  </p>
+
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date"></div>
+
+  <!-- Premium Apps বাটনে আপনার দেওয়া Telegram লিংক যুক্ত করা হয়েছে -->
+  <a href="https://t.me/mubarak_junior" class="btn main-btn">
+    ✦ DOWNLOAD PREMIUM APPS
+  </a>
+
+  <div class="links">
+    <!-- পরে YOUR_TIKTOK_LINK-এর জায়গায় TikTok লিংক বসাবেন -->
+    <a href="YOUR_TIKTOK_LINK" class="btn">♪ TIKTOK PROFILE</a>
+
+    <!-- পরে YOUR_WHATSAPP_LINK-এর জায়গায় WhatsApp লিংক বসাবেন -->
+    <a href="YOUR_WHATSAPP_LINK" class="btn">▣ WHATSAPP</a>
+
+    <a href="https://t.me/mubarak_junior" class="btn">✈ TELEGRAM</a>
+  </div>
+
+  <footer>© 2026 <span>MUBARAK JR</span> | ALL RIGHTS RESERVED</footer>
+</main>
+
+<script>
+function updateClock(){
+  const now=new Date();
+  document.getElementById("clock").textContent=
+    now.toLocaleTimeString("en-US");
+  document.getElementById("date").textContent=
+    now.toLocaleDateString("en-US",{
+      weekday:"long",year:"numeric",month:"long",day:"numeric"
+    });
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
